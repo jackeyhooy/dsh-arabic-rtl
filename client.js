@@ -61,6 +61,35 @@ window.__ModuleLoader__.load({
         }
       }
 
+      /*
+       * The host's docked session side card (environment, background jobs) is
+       * anchored to the physical right edge, while RTL moves the conversation's
+       * reserved end gutter to the left. Mirror the card, its scrollbar-side
+       * padding and its entrance/exit slide so it uses that gutter instead of
+       * covering the transcript.
+       */
+      html[${MARKER}] [data-session-panel] {
+        right: auto !important;
+        left: var(--panel-edge, 8px) !important;
+        padding: 6px 8px 6px calc(8px - 2px - var(--dsh-scrollbar-width, 0px)) !important;
+        border-right: 0 !important;
+        border-left: 2px solid transparent !important;
+      }
+      html[${MARKER}] [data-session-panel][data-session-panel-motion='enter'] {
+        animation-name: dsh-arabic-session-panel-enter !important;
+      }
+      html[${MARKER}] [data-session-panel][data-session-panel-motion='exit'] {
+        animation-name: dsh-arabic-session-panel-exit !important;
+      }
+      @keyframes dsh-arabic-session-panel-enter {
+        from { opacity: 0; transform: translateX(calc(-1 * var(--panel-edge, 8px))); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes dsh-arabic-session-panel-exit {
+        from { opacity: 1; transform: translateX(0); }
+        to { opacity: 0; transform: translateX(calc(-1 * var(--panel-edge, 8px))); }
+      }
+
       /* The sidebar opener is in window chrome; keep it on the same side as the drawer. */
       html[${MARKER}] [data-shell-leading] {
         left: auto !important;
@@ -142,6 +171,15 @@ window.__ModuleLoader__.load({
         left: 12px !important;
         right: max(12px, anchor(right)) !important;
         justify-self: start !important;
+      }
+
+      /*
+       * The host's generic menu rows use physical left text alignment in their
+       * base styles. In RTL they must align toward the inline start (the right)
+       * so labels sit next to their leading icons and selected checkmarks.
+       */
+      html[${MARKER}] [role='menu'] [role='menuitem'] {
+        text-align: start !important;
       }
 
       /* Conversation output is RTL. */
