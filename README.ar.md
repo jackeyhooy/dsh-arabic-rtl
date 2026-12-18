@@ -39,7 +39,10 @@
 ## المتطلبات
 
 - ملف تعريف ويب لـ DeepSeek Harness يتضمن خدمة locale في العميل.
-- طُوّرت الإضافة لـ DeepSeek Harness `0.3.0-rc.3` (`engines.dsh` هي `^0.3.0-rc.3`).
+- تم اختبار الإضافة مع إصدارات DeepSeek Harness غير التجريبية (alpha) الحديثة:
+  `0.2.2-rc.4` و`0.2.2-rc.5` و`0.3.0-rc.1` حتى `0.3.0-rc.4`.
+- لا تدعم الإضافة إصدارات alpha (`0.2.3-alpha.*` و`0.3.0-alpha.1`)؛ قيمة
+  `engines.dsh` هي `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`.
 - لا توجد تبعيات وقت التشغيل. حزمة المتصفح مبنية مسبقًا.
 
 ## التثبيت
@@ -53,19 +56,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 لتثبيت نسخة نُشرت للتو بشكل صريح:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.0
+dsh plugin --profile web add dsh-arabic-rtl@0.3.1
 ```
 
 ### أرشيف GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.0/dsh-arabic-rtl-0.3.0.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
 ```
 
 ### المصدر من GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 ```
 
 بعد التثبيت، تأكد من أن الإضافة مفعّلة في صفحة **Plugins**، ثم حدّث علامة تبويب المتصفح إذا لم يظهر خيار اللغة بعد.
@@ -81,7 +84,8 @@ dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
 ## سلوك RTL والقيود
 
 - النصوص العربية مسودة ترجمة آلية ولم تُراجع بالكامل من قبل مترجمين بشريين. قد تحتاج بعض وصف الإعدادات الطويلة إلى مراجعة.
-- تغطي الإضافة فقط مساحات الأسماء المتوفرة في DeepSeek Harness `0.3.0-rc.3`. المفاتيح المدمجة الجديدة في الإصدارات اللاحقة تعود إلى الإنجليزية.
+- تعتمد القواميس على DeepSeek Harness `0.3.0-rc.3`. المفاتيح المضافة في الإصدارات
+  اللاحقة، أو الموجودة فقط في الإصدارات المرشحة الأقدم `0.2.2`، تعود إلى الإنجليزية.
 - لا تُترجم رسائل النموذج، ولا محتوى المرفقات، ولا مخرجات سطر الأوامر، ولا النصوص الخاصة بالإضافات الخارجية.
 - قد تحتاج بعض المكوّنات الخارجية التي تستخدم أنماط `left`/`right` الفيزيائية بشكل ثابت إلى تكييف RTL خاص بها.
 - تُخفى مقابض تغيير عرض الشريط الجانبي واللوحة اليمنى في وضع RTL لأن المضيف يحسب مواضع السحب بإحداثيات فيزيائية. يظل فتح الشريط الجانبي وإغلاقه متاحين، وتبقى الأحجام محفوظة لدى المضيف.

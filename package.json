@@ -1,6 +1,6 @@
 {
   "name": "dsh-arabic-rtl",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Arabic interface for DeepSeek Harness: adds Arabic to the language list, translates the built-in Web UI, and applies a right-to-left layout with the navigation sidebar on the right while Arabic is selected.",
   "type": "module",
   "license": "MIT",
@@ -72,7 +72,7 @@
     "prepack": "node scripts/build-client.mjs"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": ">=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0"
   },
   "dsh": {
     "bundle": {

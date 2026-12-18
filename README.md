@@ -45,8 +45,11 @@ Arabic is selected.
 ## Requirements
 
 - A DeepSeek Harness Web profile with the client locale service.
-- Developed against DeepSeek Harness `0.3.0-rc.3` (`engines.dsh` is
-  `^0.3.0-rc.3`).
+- Tested with the recent non-alpha DeepSeek Harness releases: `0.2.2-rc.4`,
+  `0.2.2-rc.5`, and `0.3.0-rc.1` through `0.3.0-rc.4`.
+- Alpha releases (`0.2.3-alpha.*` and `0.3.0-alpha.1`) are not supported.
+  `engines.dsh` is
+  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`.
 - No runtime dependencies. The browser bundle is prebuilt.
 
 ## Installation
@@ -60,19 +63,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 To install a just-published version explicitly:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.0
+dsh plugin --profile web add dsh-arabic-rtl@0.3.1
 ```
 
 ### GitHub Release tarball
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.0/dsh-arabic-rtl-0.3.0.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
 ```
 
 ### GitHub source
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 ```
 
 After installation, confirm the plugin is enabled on the **Plugins** page and
@@ -94,8 +97,9 @@ interface / 阿拉伯语界面** on the **Plugins** page.
 - The Arabic copy is a machine-translation baseline and has not been fully
   reviewed by human localizers. Some long settings descriptions may still need
   review.
-- Only namespaces available in DeepSeek Harness `0.3.0-rc.3` are covered. New
-  built-in keys added in later versions fall back to English.
+- Dictionaries are based on DeepSeek Harness `0.3.0-rc.3`. Keys added in later
+  releases, or present only in the older `0.2.2` release candidates, fall back
+  to English.
 - Model-generated messages, attachment contents, CLI output, and third-party
   plugin private text are not translated.
 - A few third-party components with hardcoded physical `left`/`right` styles may

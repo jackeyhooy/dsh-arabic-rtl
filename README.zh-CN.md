@@ -37,7 +37,10 @@
 ## 环境要求
 
 - 带客户端 locale 服务的 DeepSeek Harness Web profile。
-- 基于 DeepSeek Harness `0.3.0-rc.3` 开发（`engines.dsh` 为 `^0.3.0-rc.3`）。
+- 已测试最近的非 alpha 版本：`0.2.2-rc.4`、`0.2.2-rc.5` 以及 `0.3.0-rc.1` 至
+  `0.3.0-rc.4`。
+- 不支持 alpha 版本（`0.2.3-alpha.*`、`0.3.0-alpha.1`）；`engines.dsh` 为
+  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`。
 - 没有运行时依赖，浏览器端包已经预构建。
 
 ## 安装
@@ -51,19 +54,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 如果刚发布，可以明确指定版本安装：
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.0
+dsh plugin --profile web add dsh-arabic-rtl@0.3.1
 ```
 
 ### GitHub Release 压缩包
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.0/dsh-arabic-rtl-0.3.0.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
 ```
 
 ### GitHub 源码
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 ```
 
 安装后，请到 **Plugins** 页面确认插件已启用；如果语言选项还没有出现，刷新浏览器页面。
@@ -79,7 +82,8 @@ dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
 ## RTL 行为与限制
 
 - 当前阿拉伯语文案是机器翻译初稿，尚未经过完整的人工本地化校对；部分较长的设置说明可能仍需要修正。
-- 只覆盖 DeepSeek Harness `0.3.0-rc.3` 中已提取的命名空间；后续版本新增的内置词条会回退到英文。
+- 字典基于 DeepSeek Harness `0.3.0-rc.3`；后续版本新增的或仅存在于较早的
+  `0.2.2` 候选版本中的内置词条会回退到英文。
 - 不翻译模型生成的消息、附件内容、命令行输出和第三方插件的私有文案。
 - 少数写死物理 `left`/`right` 样式的第三方组件可能仍需各自的 RTL 适配。
 - 由于宿主按物理坐标计算拖动位置，侧栏和右侧面板的宽度拖动手柄在 RTL 模式下会隐藏。侧栏展开和收起仍可使用，宽度仍由宿主保存。

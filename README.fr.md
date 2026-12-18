@@ -37,7 +37,11 @@ Ajoute l'arabe (`العربية`) à la liste des langues de l'interface Web de 
 ## Prérequis
 
 - Un profil Web de DeepSeek Harness disposant du service de locale client.
-- Développé pour DeepSeek Harness `0.3.0-rc.3` (`engines.dsh` vaut `^0.3.0-rc.3`).
+- Testé avec les versions non alpha récentes de DeepSeek Harness : `0.2.2-rc.4`,
+  `0.2.2-rc.5` et `0.3.0-rc.1` à `0.3.0-rc.4`.
+- Les versions alpha (`0.2.3-alpha.*` et `0.3.0-alpha.1`) ne sont pas prises en
+  charge ; `engines.dsh` vaut
+  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`.
 - Aucune dépendance d'exécution. Le bundle navigateur est préconstruit.
 
 ## Installation
@@ -51,19 +55,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 Pour installer explicitement une version tout juste publiée :
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.0
+dsh plugin --profile web add dsh-arabic-rtl@0.3.1
 ```
 
 ### Archive GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.0/dsh-arabic-rtl-0.3.0.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
 ```
 
 ### Source GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.0
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 ```
 
 Après l'installation, vérifiez que le plugin est activé dans la page **Plugins** et actualisez l'onglet si l'option de langue n'apparaît pas encore.
@@ -79,7 +83,9 @@ Le choix du chinois, de l'anglais ou d'une autre langue rétablit immédiatement
 ## Comportement RTL et limites
 
 - Les textes arabes constituent une base de traduction automatique et n'ont pas été entièrement relus par des traducteurs humains. Certaines descriptions longues de paramètres peuvent encore nécessiter une révision.
-- Seuls les espaces de noms présents dans DeepSeek Harness `0.3.0-rc.3` sont couverts. Les nouvelles clés intégrées des versions ultérieures reviennent à l'anglais.
+- Les dictionnaires sont basés sur DeepSeek Harness `0.3.0-rc.3`. Les clés ajoutées
+  dans les versions ultérieures, ou présentes uniquement dans les anciennes
+  versions candidates `0.2.2`, reviennent à l'anglais.
 - Les messages générés par le modèle, le contenu des pièces jointes, la sortie de ligne de commande et les textes privés des plugins tiers ne sont pas traduits.
 - Quelques composants tiers qui codent en dur des styles physiques `left`/`right` peuvent encore nécessiter leur propre adaptation RTL.
 - Les poignées de redimensionnement de la barre latérale et du panneau droit sont masquées en RTL, car l'hôte calcule les positions de glissement en coordonnées physiques. L'ouverture et la fermeture de la barre latérale restent disponibles, et les largeurs restent enregistrées par l'hôte.

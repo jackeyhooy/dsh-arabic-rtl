@@ -151,7 +151,15 @@ window.__ModuleLoader__.load({
         justify-self: end !important;
         --dsh-menu-wide-align: end !important;
       }
-      html[${MARKER}] [data-model-menu] {
+      /*
+       * The 0.2.2 release candidates (0.2.2-rc.4, 0.2.2-rc.5) render the
+       * model/reasoning menu without the data-model-menu attribute that later
+       * releases add. Its portaled card is still identifiable by the model
+       * anchor variable and surface material, so cover both forms and keep the
+       * menu next to its trigger.
+       */
+      html[${MARKER}] [data-model-menu],
+      html[${MARKER}] [data-menu-material="translucent"][style*="--dsh-model-anchor"] {
         left: max(12px, anchor(left)) !important;
         right: 12px !important;
         justify-self: end !important;
@@ -177,8 +185,14 @@ window.__ModuleLoader__.load({
        * The host's generic menu rows use physical left text alignment in their
        * base styles. In RTL they must align toward the inline start (the right)
        * so labels sit next to their leading icons and selected checkmarks.
+       * The model/reasoning selectors are single-choice menus and use
+       * menuitemradio, so cover all three menu item roles.
        */
-      html[${MARKER}] [role='menu'] [role='menuitem'] {
+      html[${MARKER}] [role='menu'] :is(
+        [role='menuitem'],
+        [role='menuitemradio'],
+        [role='menuitemcheckbox']
+      ) {
         text-align: start !important;
       }
 
