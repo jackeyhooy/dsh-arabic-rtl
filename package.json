@@ -1,0 +1,87 @@
+{
+  "name": "dsh-arabic-rtl",
+  "version": "0.3.0",
+  "description": "Arabic interface for DeepSeek Harness: adds Arabic to the language list, translates the built-in Web UI, and applies a right-to-left layout with the navigation sidebar on the right while Arabic is selected.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "jackeyhooy",
+    "email": "jackeyhooy@gmail.com",
+    "url": "https://github.com/jackeyhooy"
+  },
+  "contributors": [
+    {
+      "name": "SKY-FOX007",
+      "url": "https://github.com/SKY-FOX007"
+    },
+    {
+      "name": "yangcheng20106",
+      "url": "https://github.com/yangcheng20106"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackeyhooy/dsh-arabic-rtl.git"
+  },
+  "homepage": "https://github.com/jackeyhooy/dsh-arabic-rtl#readme",
+  "bugs": {
+    "url": "https://github.com/jackeyhooy/dsh-arabic-rtl/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "arabic",
+    "rtl",
+    "i18n",
+    "localization"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.template.js",
+    "cordis.patch.yml",
+    "i18n/ar.json",
+    "scripts/build-client.mjs",
+    "locale/*.json",
+    "README.md",
+    "README.zh-CN.md",
+    "README.fr.md",
+    "README.ar.md",
+    "docs",
+    "LICENSE",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "MAINTAINERS.md",
+    "CONTRIBUTORS.md",
+    "screenshots.json",
+    "assets",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "prepack": "node scripts/build-client.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-locale"]
+    }
+  }
+}

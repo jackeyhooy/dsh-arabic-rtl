@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Arabic interface",
+    "description": "Adds Arabic to the language list and applies Arabic translations plus a right-to-left layout with the navigation sidebar on the right while Arabic is selected. Choosing another language immediately restores the host's normal layout; disable the plugin to remove Arabic from the language list.",
+    "detail": "docs/DETAIL.md"
+  }
+}

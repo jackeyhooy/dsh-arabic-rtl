@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Interface arabe",
+    "description": "Ajoute l'arabe à la liste des langues et applique les traductions arabes ainsi qu'une mise en page de droite à gauche, avec la barre latérale de navigation à droite, lorsque l'arabe est sélectionné. Choisir une autre langue rétablit immédiatement la mise en page normale de l'hôte ; désactivez le plugin pour retirer l'arabe de la liste des langues.",
+    "detail": "docs/DETAIL.fr.md"
+  }
+}
