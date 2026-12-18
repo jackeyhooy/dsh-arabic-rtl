@@ -102,7 +102,7 @@ node scripts/build-client.mjs
 ## 贡献者
 
 - [SKY-FOX007](https://github.com/SKY-FOX007)
-- [yangcheng20106](https://github.com/yangcheng20106)
+- [llysc-ysykr](https://github.com/llysc-ysykr)
 
 ## 许可证与致谢
 
