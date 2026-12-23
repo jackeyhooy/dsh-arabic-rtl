@@ -87,6 +87,13 @@ Le choix du chinois, de l'anglais ou d'une autre langue rétablit immédiatement
   dans les versions ultérieures, ou présentes uniquement dans les anciennes
   versions candidates `0.2.2`, reviennent à l'anglais.
 - Les messages générés par le modèle, le contenu des pièces jointes, la sortie de ligne de commande et les textes privés des plugins tiers ne sont pas traduits.
+- `dsh-skill-harbor` fournit ses propres dictionnaires (sans arabe) et choisit
+  sa langue à partir de `<html lang>`, et non du service de locale de DSH.
+  Lorsque l'arabe est actif, le plugin expose donc `fr` via la propriété
+  `document.documentElement.lang` pour qu'il retombe sur le français ; le
+  véritable attribut `lang` reste `ar`. Un arabe natif dans Harbor exige
+  d'ajouter un dictionnaire arabe à Harbor lui-même. Un court avis dans le
+  panneau Harbor explique ce repli lorsque l'arabe est actif.
 - Quelques composants tiers qui codent en dur des styles physiques `left`/`right` peuvent encore nécessiter leur propre adaptation RTL.
 - Les poignées de redimensionnement de la barre latérale et du panneau droit sont masquées en RTL, car l'hôte calcule les positions de glissement en coordonnées physiques. L'ouverture et la fermeture de la barre latérale restent disponibles, et les largeurs restent enregistrées par l'hôte.
 - La préférence de langue est un réglage DSH partagé par le profil.

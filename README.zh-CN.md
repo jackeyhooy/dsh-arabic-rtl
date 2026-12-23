@@ -85,6 +85,12 @@ dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 - 字典基于 DeepSeek Harness `0.3.0-rc.3`；后续版本新增的或仅存在于较早的
   `0.2.2` 候选版本中的内置词条会回退到英文。
 - 不翻译模型生成的消息、附件内容、命令行输出和第三方插件的私有文案。
+- `dsh-skill-harbor` 自带词典（不含阿拉伯语），并按 `<html lang>` 而不是 DSH 的
+  locale 服务选择语言。阿拉伯语激活时，本插件通过
+  `document.documentElement.lang` 属性向它提供 `fr`，使其回退到法语；真实的
+  `lang` 属性仍为 `ar`。若要在 Skill Harbor 中原生显示阿拉伯语，需要给
+  Skill Harbor 本身补充阿拉伯语词典。阿拉伯语激活时，Skill Harbor 面板内会显示一条
+  提示说明该插件不支持阿拉伯语、当前以法语显示。
 - 少数写死物理 `left`/`right` 样式的第三方组件可能仍需各自的 RTL 适配。
 - 由于宿主按物理坐标计算拖动位置，侧栏和右侧面板的宽度拖动手柄在 RTL 模式下会隐藏。侧栏展开和收起仍可使用，宽度仍由宿主保存。
 - 语言偏好是 DSH profile 级别的共享设置。

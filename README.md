@@ -102,6 +102,13 @@ interface / 阿拉伯语界面** on the **Plugins** page.
   to English.
 - Model-generated messages, attachment contents, CLI output, and third-party
   plugin private text are not translated.
+- `dsh-skill-harbor` ships its own dictionaries (without Arabic) and selects
+  them from `<html lang>` instead of DSH's locale service. While Arabic is
+  active, the plugin therefore exposes `fr` through the
+  `document.documentElement.lang` property so Harbor falls back to French; the
+  real `lang` attribute stays `ar`. Native Arabic in Harbor requires adding an
+  Arabic dictionary to Harbor itself. A short notice inside the Harbor panel
+  explains this fallback while Arabic is active.
 - A few third-party components with hardcoded physical `left`/`right` styles may
   still need their own RTL adaptation.
 - Sidebar and right-panel width drag handles are hidden in RTL mode because the

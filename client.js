@@ -218,6 +218,33 @@ window.__ModuleLoader__.load({
         text-align: left;
         unicode-bidi: isolate;
       }
+
+      /*
+       * dsh-skill-harbor has no Arabic dictionary, so the plugin shows it in
+       * French while Arabic is active. Attach a short notice to the Harbor
+       * panel explaining the fallback. The notice is owned by this plugin and
+       * removed when Arabic is no longer active.
+       */
+      html[${MARKER}] .dshh-root > [data-dsh-arabic-rtl-harbor-notice] {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 12px;
+        border: 1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary, #b45309) 35%, transparent);
+        border-radius: var(--dsw-radius-md, 8px);
+        background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #b45309) 10%, transparent);
+        color: var(--dsw-alias-label-primary, inherit);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: start;
+      }
+      html[${MARKER}] .dshh-root > [data-dsh-arabic-rtl-harbor-notice] span {
+        text-align: start;
+      }
+      html[${MARKER}] .dshh-root > [data-dsh-arabic-rtl-harbor-notice] span[lang='fr'] {
+        opacity: 0.8;
+        font-size: 11px;
+      }
     `;
 
     return {
@@ -274,6 +301,62 @@ window.__ModuleLoader__.load({
           }
 
           const root = document.documentElement;
+
+          /*
+           * Compatibility bridge for DOM-based third-party localization.
+           *
+           * dsh-skill-harbor ships its own dictionaries (zh, en, ja, ko, fr,
+           * de, it, ru, es, pt) and picks one from `document.documentElement.lang`
+           * instead of reading DSH's locale service. It has no Arabic
+           * dictionary, so while Arabic is active it falls back to Chinese.
+           * Expose the closest supported language (French) through the `lang`
+           * property while keeping the real `lang` attribute Arabic for CSS,
+           * assistive technology and the host's own locale synchronization.
+           * This only affects readers of the property; switching DSH to French
+           * still makes Harbor French normally.
+           */
+          const THIRD_PARTY_FALLBACK_LANG = 'fr';
+          const isArabicActive = () => locale.getLocale().active === 'ar';
+          let restoreLangProperty = null;
+          try {
+            const ownLang = Object.getOwnPropertyDescriptor(root, 'lang');
+            Object.defineProperty(root, 'lang', {
+              configurable: true,
+              enumerable: true,
+              get() {
+                const actual = root.getAttribute('lang') ?? '';
+                return isArabicActive() ? THIRD_PARTY_FALLBACK_LANG : actual;
+              },
+              set(value) {
+                root.setAttribute('lang', String(value));
+              },
+            });
+            restoreLangProperty = () => {
+              try {
+                if (ownLang === undefined) delete root.lang;
+                else Object.defineProperty(root, 'lang', ownLang);
+              } catch {
+                /* Leave the bridge in place if the property cannot be restored. */
+              }
+              restoreLangProperty = null;
+            };
+            if (isArabicActive()) {
+              /*
+               * A DOM-based plugin may already have rendered with the real
+               * tag. Toggle the attribute to the same final value so its
+               * MutationObserver re-runs detectLang() and picks up the bridge.
+               * The temporary value never leaves the current task.
+               */
+              const actual = root.getAttribute('lang');
+              if (actual !== null) {
+                root.setAttribute('lang', `${actual}-x`);
+                root.setAttribute('lang', actual);
+              }
+            }
+          } catch {
+            restoreLangProperty = null;
+          }
+
           let previousDir = null;
           let rtlApplied = false;
           const syncDirection = () => {
@@ -291,11 +374,82 @@ window.__ModuleLoader__.load({
               previousDir = null;
             }
           };
-          const disposeSubscription = locale.subscribe(syncDirection);
-          syncDirection();
+          const HARBOR_ROOT_SELECTOR = '.dshh-root';
+          const HARBOR_NOTICE_ATTR = 'data-dsh-arabic-rtl-harbor-notice';
+          const removeHarborNotices = () => {
+            for (const node of document.querySelectorAll(`[${HARBOR_NOTICE_ATTR}]`)) node.remove();
+          };
+          const createHarborNotice = () => {
+            const notice = document.createElement('div');
+            notice.setAttribute(HARBOR_NOTICE_ATTR, '');
+            notice.setAttribute('role', 'note');
+            const arabic = document.createElement('span');
+            arabic.setAttribute('lang', 'ar');
+            arabic.setAttribute('dir', 'rtl');
+            arabic.textContent = 'لا تدعم إضافة Skill Harbor اللغة العربية، ولذلك تُعرض واجهتها بالفرنسية.';
+            const french = document.createElement('span');
+            french.setAttribute('lang', 'fr');
+            french.setAttribute('dir', 'ltr');
+            french.textContent = "Skill Harbor ne prend pas en charge l'arabe ; son interface est affichée en français.";
+            notice.append(arabic, french);
+            return notice;
+          };
+          const syncHarborNotice = () => {
+            if (!isArabicActive()) {
+              removeHarborNotices();
+              return;
+            }
+            for (const harborRoot of document.querySelectorAll(HARBOR_ROOT_SELECTOR)) {
+              const hasNotice = [...harborRoot.children].some(child => child.hasAttribute(HARBOR_NOTICE_ATTR));
+              if (!hasNotice) harborRoot.prepend(createHarborNotice());
+            }
+            for (const node of document.querySelectorAll(`[${HARBOR_NOTICE_ATTR}]`)) {
+              const parent = node.parentElement;
+              if (parent === null || !parent.matches(HARBOR_ROOT_SELECTOR)) node.remove();
+            }
+          };
+          let noticeObserver = null;
+          let noticeObserverActive = false;
+          const setNoticeObserver = active => {
+            if (noticeObserver === null || active === noticeObserverActive) return;
+            noticeObserverActive = active;
+            if (active) noticeObserver.observe(document.documentElement, { childList: true, subtree: true });
+            else noticeObserver.disconnect();
+          };
+          if (typeof MutationObserver === 'function') {
+            noticeObserver = new MutationObserver((records) => {
+              let relevant = false;
+              for (const record of records) {
+                if (record.type !== 'childList') continue;
+                const target = record.target;
+                if (target && target.nodeType === 1 && target.closest?.(HARBOR_ROOT_SELECTOR)) {
+                  relevant = true;
+                  break;
+                }
+                for (const node of record.addedNodes) {
+                  if (node.nodeType === 1 && (node.matches?.(HARBOR_ROOT_SELECTOR) || node.querySelector?.(HARBOR_ROOT_SELECTOR))) {
+                    relevant = true;
+                    break;
+                  }
+                }
+                if (relevant) break;
+              }
+              if (relevant) syncHarborNotice();
+            });
+          }
+          const syncLocale = () => {
+            syncDirection();
+            syncHarborNotice();
+            setNoticeObserver(isArabicActive());
+          };
+          const disposeSubscription = locale.subscribe(syncLocale);
+          syncLocale();
 
           return () => {
             disposeSubscription();
+            noticeObserver?.disconnect();
+            removeHarborNotices();
+            restoreLangProperty?.();
             if (rtlApplied) {
               root.removeAttribute(MARKER);
               if (previousDir === null) root.removeAttribute('dir');
