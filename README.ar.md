@@ -56,19 +56,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 لتثبيت نسخة نُشرت للتو بشكل صريح:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.1
+dsh plugin --profile web add dsh-arabic-rtl@0.3.2
 ```
 
 ### أرشيف GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
 ```
 
 ### المصدر من GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
 ```
 
 بعد التثبيت، تأكد من أن الإضافة مفعّلة في صفحة **Plugins**، ثم حدّث علامة تبويب المتصفح إذا لم يظهر خيار اللغة بعد.
@@ -87,6 +87,12 @@ dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
 - تعتمد القواميس على DeepSeek Harness `0.3.0-rc.3`. المفاتيح المضافة في الإصدارات
   اللاحقة، أو الموجودة فقط في الإصدارات المرشحة الأقدم `0.2.2`، تعود إلى الإنجليزية.
 - لا تُترجم رسائل النموذج، ولا محتوى المرفقات، ولا مخرجات سطر الأوامر، ولا النصوص الخاصة بالإضافات الخارجية.
+- تحمل الإضافة `dsh-skill-harbor` قواميسها الخاصة (دون العربية) وتختار لغتها من
+  `<html lang>` بدل خدمة locale في DSH. لذلك تعرض إضافة الواجهة العربية القيمة
+  `fr` عبر الخاصية `document.documentElement.lang` أثناء تفعيل العربية لتظهر
+  واجهة Harbor بالفرنسية، بينما يبقى سمة `lang` الحقيقية `ar`. لعرض العربية
+  الأصلية في Harbor يجب إضافة قاموس عربي إلى Harbor نفسه. ويظهر داخل لوحة
+  Harbor تنبيه قصير يوضح هذا التراجع أثناء تفعيل العربية.
 - قد تحتاج بعض المكوّنات الخارجية التي تستخدم أنماط `left`/`right` الفيزيائية بشكل ثابت إلى تكييف RTL خاص بها.
 - تُخفى مقابض تغيير عرض الشريط الجانبي واللوحة اليمنى في وضع RTL لأن المضيف يحسب مواضع السحب بإحداثيات فيزيائية. يظل فتح الشريط الجانبي وإغلاقه متاحين، وتبقى الأحجام محفوظة لدى المضيف.
 - تفضيل اللغة إعداد DSH مشترك بين جلسات ملف التعريف نفسه.
@@ -108,7 +114,7 @@ node scripts/build-client.mjs
 ## المساهمون
 
 - [SKY-FOX007](https://github.com/SKY-FOX007)
-- [yangcheng20106](https://github.com/yangcheng20106)
+- [llysc-ysykr](https://github.com/llysc-ysykr)
 
 ## الترخيص والإسناد
 

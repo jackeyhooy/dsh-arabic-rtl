@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 - 2026-12-23
+
+- Added a compatibility bridge for DOM-based third-party localization:
+  while Arabic is active, the `document.documentElement.lang` property reports
+  `fr` so `dsh-skill-harbor` (which has no Arabic dictionary and reads that
+  property) falls back to French. The real `lang` attribute remains `ar`, and
+  selecting French or any other host language is unchanged.
+- Added a notice inside the Skill Harbor panel explaining that Skill Harbor
+  does not support Arabic and is displayed in French; the notice is removed
+  when Arabic is no longer active.
+- Updated contributor attribution from `yangcheng20106` to `llysc-ysykr`.
+
 ## 0.3.1 - 2026-12-18
 
 - Added compatibility with the recent non-alpha DeepSeek Harness releases:

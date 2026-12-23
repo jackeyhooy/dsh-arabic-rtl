@@ -55,19 +55,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 Pour installer explicitement une version tout juste publiée :
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.1
+dsh plugin --profile web add dsh-arabic-rtl@0.3.2
 ```
 
 ### Archive GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
 ```
 
 ### Source GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
 ```
 
 Après l'installation, vérifiez que le plugin est activé dans la page **Plugins** et actualisez l'onglet si l'option de langue n'apparaît pas encore.
@@ -87,6 +87,13 @@ Le choix du chinois, de l'anglais ou d'une autre langue rétablit immédiatement
   dans les versions ultérieures, ou présentes uniquement dans les anciennes
   versions candidates `0.2.2`, reviennent à l'anglais.
 - Les messages générés par le modèle, le contenu des pièces jointes, la sortie de ligne de commande et les textes privés des plugins tiers ne sont pas traduits.
+- `dsh-skill-harbor` fournit ses propres dictionnaires (sans arabe) et choisit
+  sa langue à partir de `<html lang>`, et non du service de locale de DSH.
+  Lorsque l'arabe est actif, le plugin expose donc `fr` via la propriété
+  `document.documentElement.lang` pour qu'il retombe sur le français ; le
+  véritable attribut `lang` reste `ar`. Un arabe natif dans Harbor exige
+  d'ajouter un dictionnaire arabe à Harbor lui-même. Un court avis dans le
+  panneau Harbor explique ce repli lorsque l'arabe est actif.
 - Quelques composants tiers qui codent en dur des styles physiques `left`/`right` peuvent encore nécessiter leur propre adaptation RTL.
 - Les poignées de redimensionnement de la barre latérale et du panneau droit sont masquées en RTL, car l'hôte calcule les positions de glissement en coordonnées physiques. L'ouverture et la fermeture de la barre latérale restent disponibles, et les largeurs restent enregistrées par l'hôte.
 - La préférence de langue est un réglage DSH partagé par le profil.
@@ -108,7 +115,7 @@ node scripts/build-client.mjs
 ## Contributeurs
 
 - [SKY-FOX007](https://github.com/SKY-FOX007)
-- [yangcheng20106](https://github.com/yangcheng20106)
+- [llysc-ysykr](https://github.com/llysc-ysykr)
 
 ## Licence et crédits
 

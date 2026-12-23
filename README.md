@@ -63,19 +63,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 To install a just-published version explicitly:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.1
+dsh plugin --profile web add dsh-arabic-rtl@0.3.2
 ```
 
 ### GitHub Release tarball
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
 ```
 
 ### GitHub source
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
 ```
 
 After installation, confirm the plugin is enabled on the **Plugins** page and
@@ -102,6 +102,13 @@ interface / 阿拉伯语界面** on the **Plugins** page.
   to English.
 - Model-generated messages, attachment contents, CLI output, and third-party
   plugin private text are not translated.
+- `dsh-skill-harbor` ships its own dictionaries (without Arabic) and selects
+  them from `<html lang>` instead of DSH's locale service. While Arabic is
+  active, the plugin therefore exposes `fr` through the
+  `document.documentElement.lang` property so Harbor falls back to French; the
+  real `lang` attribute stays `ar`. Native Arabic in Harbor requires adding an
+  Arabic dictionary to Harbor itself. A short notice inside the Harbor panel
+  explains this fallback while Arabic is active.
 - A few third-party components with hardcoded physical `left`/`right` styles may
   still need their own RTL adaptation.
 - Sidebar and right-panel width drag handles are hidden in RTL mode because the
@@ -130,7 +137,7 @@ package name in `package.json`.
 ## Contributors
 
 - [SKY-FOX007](https://github.com/SKY-FOX007)
-- [yangcheng20106](https://github.com/yangcheng20106)
+- [llysc-ysykr](https://github.com/llysc-ysykr)
 
 ## License and credits
 

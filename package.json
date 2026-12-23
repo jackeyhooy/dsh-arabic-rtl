@@ -1,6 +1,6 @@
 {
   "name": "dsh-arabic-rtl",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Arabic interface for DeepSeek Harness: adds Arabic to the language list, translates the built-in Web UI, and applies a right-to-left layout with the navigation sidebar on the right while Arabic is selected.",
   "type": "module",
   "license": "MIT",
@@ -15,8 +15,8 @@
       "url": "https://github.com/SKY-FOX007"
     },
     {
-      "name": "yangcheng20106",
-      "url": "https://github.com/yangcheng20106"
+      "name": "llysc-ysykr",
+      "url": "https://github.com/llysc-ysykr"
     }
   ],
   "repository": {
