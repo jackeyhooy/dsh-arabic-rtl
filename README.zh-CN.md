@@ -54,19 +54,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 如果刚发布，可以明确指定版本安装：
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.1
+dsh plugin --profile web add dsh-arabic-rtl@0.3.2
 ```
 
 ### GitHub Release 压缩包
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
 ```
 
 ### GitHub 源码
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
 ```
 
 安装后，请到 **Plugins** 页面确认插件已启用；如果语言选项还没有出现，刷新浏览器页面。

@@ -56,19 +56,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 لتثبيت نسخة نُشرت للتو بشكل صريح:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.1
+dsh plugin --profile web add dsh-arabic-rtl@0.3.2
 ```
 
 ### أرشيف GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.1/dsh-arabic-rtl-0.3.1.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
 ```
 
 ### المصدر من GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.1
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
 ```
 
 بعد التثبيت، تأكد من أن الإضافة مفعّلة في صفحة **Plugins**، ثم حدّث علامة تبويب المتصفح إذا لم يظهر خيار اللغة بعد.
@@ -114,7 +114,7 @@ node scripts/build-client.mjs
 ## المساهمون
 
 - [SKY-FOX007](https://github.com/SKY-FOX007)
-- [yangcheng20106](https://github.com/yangcheng20106)
+- [llysc-ysykr](https://github.com/llysc-ysykr)
 
 ## الترخيص والإسناد
 

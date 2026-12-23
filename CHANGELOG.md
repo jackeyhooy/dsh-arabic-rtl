@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 - 2026-12-23
 
 - Added a compatibility bridge for DOM-based third-party localization:
   while Arabic is active, the `document.documentElement.lang` property reports
@@ -10,6 +10,7 @@
 - Added a notice inside the Skill Harbor panel explaining that Skill Harbor
   does not support Arabic and is displayed in French; the notice is removed
   when Arabic is no longer active.
+- Updated contributor attribution from `yangcheng20106` to `llysc-ysykr`.
 
 ## 0.3.1 - 2026-12-18
 
