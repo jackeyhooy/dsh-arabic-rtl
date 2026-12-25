@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.3 - 2026-12-25
+
+- Made conversation content and the composer choose their direction from
+  their own text (`dir="auto"`): Arabic paragraphs stay RTL while French and
+  English paragraphs, user bubbles, lists, tables, and typed drafts stay LTR
+  with correct punctuation, even while the surrounding UI is RTL.
+- Restored the original `dir` attributes when Arabic is no longer active.
+
 ## 0.3.2 - 2026-12-23
 
 - Added a compatibility bridge for DOM-based third-party localization:
