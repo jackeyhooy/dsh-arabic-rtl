@@ -18,10 +18,13 @@ Arabic is selected.
   - moves the navigation sidebar to the right;
   - mirrors the secondary session panel (files, terminal, and similar tabs) to
     the left;
-  - makes the composer, conversation messages, and navigation follow RTL;
+  - lays out the composer, conversation region, and navigation RTL;
   - opens the narrow-screen sidebar drawer from the right.
 - Keeps code, terminal, diff, and file-read output left-to-right so technical
   content is not reversed.
+- Lets typed drafts and conversation content choose their own direction:
+  Arabic text stays RTL, while French and English user bubbles, paragraphs,
+  lists, and tables stay LTR with correct punctuation.
 - Mirrors the placement of anchored popup menus in RTL, including the
   model/reasoning selector, the language settings menu, and submenus.
 - Restores the host's default layout immediately when another language is
@@ -63,19 +66,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 To install a just-published version explicitly:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.2
+dsh plugin --profile web add dsh-arabic-rtl@0.3.3
 ```
 
 ### GitHub Release tarball
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.3/dsh-arabic-rtl-0.3.3.tgz
 ```
 
 ### GitHub source
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.3
 ```
 
 After installation, confirm the plugin is enabled on the **Plugins** page and

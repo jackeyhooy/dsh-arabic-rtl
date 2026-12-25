@@ -14,9 +14,10 @@ Ajoute l'arabe (`العربية`) à la liste des langues de l'interface Web de 
 - Applique la mise en page RTL uniquement lorsque l'arabe est la langue active :
   - déplace la barre latérale de navigation à droite ;
   - inverse le panneau de session secondaire (fichiers, terminal, etc.) vers la gauche ;
-  - fait suivre le sens de droite à gauche au composeur, aux messages de conversation et à la navigation ;
+  - dispose en RTL le composeur, la zone de conversation et la navigation ;
   - ouvre le tiroir latéral des petits écrans depuis la droite.
 - Conserve le code, le terminal, les diffs et les résultats de lecture de fichiers de gauche à droite afin de ne pas inverser le contenu technique.
+- Laisse les brouillons et le contenu des conversations choisir leur propre direction : l'arabe reste en RTL, tandis que les bulles, paragraphes, listes et tableaux en français ou en anglais restent en LTR avec une ponctuation correcte.
 - Corrige le placement des menus contextuels ancrés en RTL, notamment le sélecteur de modèle et d'effort de réflexion, le menu de langue des paramètres et les sous-menus.
 - Rétablit immédiatement la mise en page par défaut de l'hôte lorsqu'une autre langue est sélectionnée. Le plugin reste activé pour que l'arabe reste disponible dans la liste des langues.
 
@@ -55,19 +56,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 Pour installer explicitement une version tout juste publiée :
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.2
+dsh plugin --profile web add dsh-arabic-rtl@0.3.3
 ```
 
 ### Archive GitHub Release
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.2/dsh-arabic-rtl-0.3.2.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.3/dsh-arabic-rtl-0.3.3.tgz
 ```
 
 ### Source GitHub
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.2
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.3
 ```
 
 Après l'installation, vérifiez que le plugin est activé dans la page **Plugins** et actualisez l'onglet si l'option de langue n'apparaît pas encore.
