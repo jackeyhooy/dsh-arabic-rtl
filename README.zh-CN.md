@@ -17,7 +17,7 @@
   - 让输入框、对话区域和导航按 RTL 布局排布；
   - 让窄屏侧栏抽屉从右侧展开。
 - 代码、终端、diff 和文件读取结果保持从左向右显示，避免技术内容被反向。
-- 输入草稿和对话内容按自身文字选择方向：阿拉伯语保持 RTL，法语和英语的用户气泡、段落、列表和表格保持 LTR，标点顺序正确。
+- 输入草稿、对话内容、会话/工作区标题和思考摘要按自身文字选择方向：阿拉伯语保持 RTL，中文、法语和英语保持 LTR，标点顺序正确。
 - 修正 RTL 下锚定弹出菜单的位置，包括模型/思考切换器、设置页语言菜单和子菜单。
 - 选择其他语言时立即恢复宿主默认布局。插件保持启用，因此语言列表中仍可再次选择阿拉伯语。
 
@@ -55,19 +55,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 如果刚发布，可以明确指定版本安装：
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.3
+dsh plugin --profile web add dsh-arabic-rtl@0.3.4
 ```
 
 ### GitHub Release 压缩包
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.3/dsh-arabic-rtl-0.3.3.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.4/dsh-arabic-rtl-0.3.4.tgz
 ```
 
 ### GitHub 源码
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.3
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.4
 ```
 
 安装后，请到 **Plugins** 页面确认插件已启用；如果语言选项还没有出现，刷新浏览器页面。

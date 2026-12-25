@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.4 - 2026-12-25
+
+- Applied automatic text direction to conversation titles, sidebar session
+  titles, workspace titles, search results, and collapsed reasoning summaries,
+  so Chinese, English, and French titles and thought summaries show correct
+  punctuation and ellipsis placement inside the RTL interface.
+- Kept title and reasoning-summary alignment on the RTL layout's start edge
+  while letting the text content use its own LTR direction.
+
 ## 0.3.3 - 2026-12-25
 
 - Made conversation content and the composer choose their direction from

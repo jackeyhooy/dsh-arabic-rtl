@@ -8,6 +8,13 @@ window.__ModuleLoader__.load({
       '[data-conversation-scroll] [data-message-bubble]',
       '[data-conversation-scroll] :is(p, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, td, th, table, summary)',
       '[data-composer-input]',
+      '[class*="crumbCurrent"]',
+      'button[class*="crumb"]',
+      '[data-row-key^="session:"] [class*="title"]',
+      '[data-row-key^="workspace:"] [class*="title"]',
+      '[class*="searchResultTitle"]',
+      '[class*="hoverTitle"]',
+      '[data-variant="think"] [class*="summaryText"]',
     ].join(', ');
 
     /*
@@ -220,6 +227,23 @@ window.__ModuleLoader__.load({
       html[${MARKER}] [${AUTO_DIR_ATTR}] {
         text-align: start;
       }
+      /*
+       * Titles, breadcrumbs, and reasoning summaries sit inside the RTL
+       * chrome rather than in message flow. Keep their alignment on the
+       * layout's start edge (the right side), while the dir="auto" above
+       * still fixes punctuation and ellipsis placement for LTR text.
+       */
+      html[${MARKER}] :is(
+        [class*='crumbCurrent'],
+        button[class*='crumb'],
+        [data-row-key^='session:'] [class*='title'],
+        [data-row-key^='workspace:'] [class*='title'],
+        [class*='searchResultTitle'],
+        [class*='hoverTitle'],
+        [data-variant='think'] [class*='summaryText']
+      ) {
+        text-align: right;
+      }
 
       /*
        * Technical surfaces stay readable left-to-right: code, terminal and
@@ -402,9 +426,9 @@ window.__ModuleLoader__.load({
           };
           const applyAutoDirectionToTree = node => {
             if (node === null || node.nodeType !== 1) return;
-            const inScope = node.matches?.('[data-conversation-scroll], [data-composer-input]')
+            const inScope = node.matches?.(AUTO_DIR_SELECTOR)
               || node.closest?.('[data-conversation-scroll]') !== null
-              || node.querySelector?.('[data-conversation-scroll], [data-composer-input]') !== null;
+              || node.querySelector?.(AUTO_DIR_SELECTOR) !== null;
             if (!inScope) return;
             if (node.matches?.(AUTO_DIR_SELECTOR)) markAutoDirection(node);
             for (const element of node.querySelectorAll?.(AUTO_DIR_SELECTOR) ?? []) markAutoDirection(element);
