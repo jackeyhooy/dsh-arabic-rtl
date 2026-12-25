@@ -132,7 +132,6 @@ package name in `package.json`.
 
 `npm pack` also runs the build through the `prepack` script. Use
 `npm pack --dry-run` to inspect the packaged file list.
-
 ## Maintainers
 
 - [jackeyhooy](https://github.com/jackeyhooy)
