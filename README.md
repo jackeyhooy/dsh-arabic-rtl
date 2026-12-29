@@ -48,11 +48,11 @@ Arabic is selected.
 ## Requirements
 
 - A DeepSeek Harness Web profile with the client locale service.
-- Tested with the recent non-alpha DeepSeek Harness releases: `0.2.2-rc.4`,
-  `0.2.2-rc.5`, and `0.3.0-rc.1` through `0.3.0-rc.4`.
-- Alpha releases (`0.2.3-alpha.*` and `0.3.0-alpha.1`) are not supported.
-  `engines.dsh` is
-  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`.
+- Tested with the non-alpha DeepSeek Harness releases `0.2.2-rc.4`,
+  `0.2.2-rc.5`, `0.3.0-rc.1` through `0.3.0-rc.4`, and `0.4.0-rc.1`.
+- Alpha releases (`0.2.3-alpha.*`, `0.3.0-alpha.1`, and `0.4.0-alpha.*`) are
+  not supported. `engines.dsh` is
+  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`.
 - No runtime dependencies. The browser bundle is prebuilt.
 
 ## Installation
@@ -66,19 +66,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 To install a just-published version explicitly:
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.4
+dsh plugin --profile web add dsh-arabic-rtl@0.3.5
 ```
 
 ### GitHub Release tarball
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.4/dsh-arabic-rtl-0.3.4.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.5/dsh-arabic-rtl-0.3.5.tgz
 ```
 
 ### GitHub source
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.4
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.5
 ```
 
 After installation, confirm the plugin is enabled on the **Plugins** page and

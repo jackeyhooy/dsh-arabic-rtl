@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 - 2026-12-29
+
+- Added compatibility with DeepSeek Harness `0.4.0-rc.1` by extending
+  `engines.dsh` to accept the 0.4 release candidates. The client locale API
+  and the DOM hooks used by the plugin are still present in 0.4.
+
 ## 0.3.4 - 2026-12-25
 
 - Applied automatic text direction to conversation titles, sidebar session

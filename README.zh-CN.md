@@ -38,10 +38,11 @@
 ## 环境要求
 
 - 带客户端 locale 服务的 DeepSeek Harness Web profile。
-- 已测试最近的非 alpha 版本：`0.2.2-rc.4`、`0.2.2-rc.5` 以及 `0.3.0-rc.1` 至
-  `0.3.0-rc.4`。
-- 不支持 alpha 版本（`0.2.3-alpha.*`、`0.3.0-alpha.1`）；`engines.dsh` 为
-  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0`。
+- 已测试非 alpha 版本：`0.2.2-rc.4`、`0.2.2-rc.5`、`0.3.0-rc.1` 至
+  `0.3.0-rc.4`，以及 `0.4.0-rc.1`。
+- 不支持 alpha 版本（`0.2.3-alpha.*`、`0.3.0-alpha.1`、`0.4.0-alpha.*`）；
+  `engines.dsh` 为
+  `>=0.2.2-rc.4 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`。
 - 没有运行时依赖，浏览器端包已经预构建。
 
 ## 安装
@@ -55,19 +56,19 @@ dsh plugin --profile web add dsh-arabic-rtl
 如果刚发布，可以明确指定版本安装：
 
 ```bash
-dsh plugin --profile web add dsh-arabic-rtl@0.3.4
+dsh plugin --profile web add dsh-arabic-rtl@0.3.5
 ```
 
 ### GitHub Release 压缩包
 
 ```bash
-dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.4/dsh-arabic-rtl-0.3.4.tgz
+dsh plugin --profile web add https://github.com/jackeyhooy/dsh-arabic-rtl/releases/download/v0.3.5/dsh-arabic-rtl-0.3.5.tgz
 ```
 
 ### GitHub 源码
 
 ```bash
-dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.4
+dsh plugin --profile web add github:jackeyhooy/dsh-arabic-rtl#v0.3.5
 ```
 
 安装后，请到 **Plugins** 页面确认插件已启用；如果语言选项还没有出现，刷新浏览器页面。
